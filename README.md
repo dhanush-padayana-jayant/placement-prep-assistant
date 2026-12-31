@@ -4,6 +4,10 @@ A small web app for practising placement-interview questions. You log in, get a 
 
 Built with Python, Streamlit, SQLite and scikit-learn. It grows out of an earlier chatbot project (MegaBot).
 
+**Live demo:** https://placement-prep-assistant.onrender.com
+
+> It runs on Render's free tier. After a period of inactivity it sleeps, and the first load can take about a minute. The database is stored on the instance's own disk, which is wiped whenever the service restarts or redeploys, so **accounts and attempts do not persist**. Use a throwaway username and password. A persistent database is planned.
+
 ## What works now (stages 1 and 2)
 
 - **Question bank in SQLite:** 34 questions (12 SQL, 12 Python, 10 HR) with easy/medium/hard labels and a short model answer for each. Loaded on first run; adding questions to `questions_data.py` adds them on the next start.
@@ -47,10 +51,11 @@ The database file `prep.db` is created next to `app.py` (set `PREP_DB` to change
 2. ~~Answer matching~~
 3. Progress dashboard: scores by topic and weak areas (SQL joins and `GROUP BY`)
 4. Resume matcher: compare a resume with a job description and list missing keywords
-5. Deploy online
+5. ~~Deploy online~~ (done on Render free tier; persistent storage still to do)
 
 ## Limitations
 
 - Model answers are my own short summaries. They are good for revision, not the only valid answers.
-- Not deployed yet, so there is no live link.
+- The live demo has no persistent storage (see the note at the top), so data resets on restart.
+- `render.yaml` describes the free Render service. The live one was created from the dashboard using the same commands.
 - Accounts are for personal practice. There is no password reset, email check or rate limiting, so do not reuse a real password.
